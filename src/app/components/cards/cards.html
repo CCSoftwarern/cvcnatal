@@ -1,0 +1,30 @@
+<div class="row row-cols-1 row-cols-md-4 g-4 my-2">
+    @for (forma of formasPagamento ; track forma.nmformapgto) {
+    <div class="col">
+        <div class="card">
+            <img [src]="forma.imagem" class="card-img-top" [alt]="forma.nmformapgto">
+
+
+            <div class="card-body">
+                <h5 class="card-title">{{ forma.nmformapgto }}</h5>
+                <p class="card-text">
+                    {{ forma.texto }}
+                </p>
+            </div>
+            <!-- Lista (pode usar ou não) -->
+            <ul class="list-group list-group-flush" *ngIf="forma.links?.length">
+                <li class="list-group-item" *ngFor="let item of forma.links">
+                    @if (item.link.length > 0) {
+                    <a href="{{ item.link }}" class="card-link link"><i class="bi bi-link-45deg"></i> {{ item.nomeItem }}</a>
+                    }@else{
+                    <span class="textoitem"><i class="bi bi-check2-circle coricone"></i>  {{ item.nomeItem }}</span>
+                    }
+
+                </li>
+            </ul>
+
+        </div>
+    </div>
+    }
+
+</div>
